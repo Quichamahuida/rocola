@@ -1,0 +1,17 @@
+Package: rocola
+Version: 2.1.1
+Section: sound
+Homepage: https://github.com/Quichamahuida/rocola
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-gi, python3-mutagen, gir1.2-gtk-4.0, gir1.2-webkit-6.0, gir1.2-gdkpixbuf-2.0, gir1.2-gstreamer-1.0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-ugly, gstreamer1.0-libav
+Recommends: gstreamer1.0-pulseaudio | gstreamer1.0-pipewire
+Conflicts: jules-player, needle-reproductor
+Replaces: jules-player, needle-reproductor
+Provides: jules-player, needle-reproductor
+Maintainer: Quichamahuida <belmaquija@gmail.com>
+Description: floating music player for your own files
+ Rocola plays music from local, external and network folders without changing
+ them. It floats over the desktop, merges duplicate albums keeping the best
+ quality, saves network albums for offline listening and has a 10-band
+ equalizer. English and Spanish.

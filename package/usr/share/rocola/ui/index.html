@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src rocola:; style-src rocola: 'unsafe-inline'; img-src rocola:; font-src rocola:">
+<title>Rocola</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header class="shell">
+    <h1><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="12" cy="16" r="11" fill="#12205c"/><circle cx="12" cy="16" r="7" fill="none" stroke="#7fd0ff" stroke-width="1.2"/><circle cx="12" cy="16" r="2.4" fill="#ffb02e"/><path d="M25 2L17 17" stroke="#c2570a" stroke-width="3" stroke-linecap="round"/></svg>Rocola</h1>
+    <nav id="tabs" data-l="Secciones" aria-label="Secciones"></nav>
+    <button class="pill" id="red" data-a="leer" data-l="Volver a leer la biblioteca" title=""><span id="punto"></span><span id="redtxt"></span></button>
+    <button class="pill" data-a="comp" data-t="Modo compacto">Modo compacto</button>
+    <span class="vent"><button class="pill" data-a="opciones" data-l="Opciones" aria-label="Opciones"><svg width="14" height="12" viewBox="0 0 14 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2h10M2 6h10M2 10h10"/></svg></button><button class="pill" data-a="mini" data-l="Minimizar" aria-label="Minimizar" title="Minimizar"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 9h8"/></svg></button><button class="pill" data-a="cerrar" data-l="Cerrar" aria-label="Cerrar" title="Cerrar"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></span>
+  </header>
+  <section class="shell" id="deck" data-l="Reproducción" aria-label="Reproducción">
+    <div id="tocadiscos" aria-hidden="true">
+      <svg id="disco" viewBox="0 0 232 210"><circle cx="100" cy="105" r="97" fill="#0b0f1f"/><g fill="none" stroke="#3a4668"><circle cx="100" cy="105" r="90"/><circle cx="100" cy="105" r="82"/><circle cx="100" cy="105" r="74"/><circle cx="100" cy="105" r="66"/><circle cx="100" cy="105" r="58"/><circle cx="100" cy="105" r="50"/></g><circle cx="100" cy="105" r="39" fill="#e9eef6"/><circle cx="96" cy="109" r="27" fill="#12205c"/><circle cx="96" cy="109" r="17" fill="none" stroke="#7fd0ff" stroke-width="3"/><circle cx="96" cy="109" r="6" fill="#ffb02e"/><path d="M127 78L108 112" stroke="#c2570a" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="105" r="2.2" fill="#0b0f1f"/></svg>
+      <svg viewBox="0 0 232 210"><path d="M100 105L34 34A97 97 0 0 1 74 12Z M100 105L166 176A97 97 0 0 1 126 198Z" fill="#fff" opacity=".17"/><circle cx="205" cy="25" r="17" fill="#8995ad"/><circle cx="205" cy="25" r="14" fill="#eef2f8"/><g id="brazo" style="transform-origin:205px 25px;transform:rotate(0deg)"><path d="M205 10V136" stroke="#4d5870" stroke-width="6" stroke-linecap="round"/><path d="M204 10V136" stroke="#f4f7fb" stroke-width="3" stroke-linecap="round"/><rect x="199" y="130" width="12" height="22" rx="3" fill="#c2570a"/></g><circle cx="205" cy="25" r="6" fill="#4d5870"/></svg>
+    </div>
+    <div id="centro">
+      <div class="glass" id="pant">
+        <div class="sup"><div style="min-width:0"><div id="tit" class="cor">Rocola</div><div id="sub" class="cor" data-t="Elige una canción">Elige una canción</div></div><div id="barras" aria-hidden="true"></div></div>
+        <div class="avance"><span id="ahora">0:00</span><input id="pos" type="range" min="0" max="1" step="0.5" value="0" data-l="Posición en la canción" aria-label="Posición en la canción" style="flex:1;min-width:0"><span id="total">0:00</span></div>
+      </div>
+      <div class="mandos">
+        <button class="pill" data-a="prev" data-l="Anterior" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M2 2h3v14H2zM16 2v14L6 9z"/></svg></button>
+        <button class="pill on" id="play" data-a="play" data-l="Reproducir" aria-label="Reproducir"><svg width="22" height="22" viewBox="0 0 18 18" fill="currentColor"><path id="playico" d="M3 1v16l13-8z"/></svg></button>
+        <button class="pill" data-a="next" data-l="Siguiente" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M13 2h3v14h-3zM2 2v14l10-7z"/></svg></button>
+        <button class="pill" id="fav" data-a="fav" data-l="Favorita" aria-label="Favorita"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2"><path d="M10 17S2.5 12.5 2.5 7.2A3.9 3.9 0 0 1 10 5.6a3.9 3.9 0 0 1 7.5 1.6C17.5 12.5 10 17 10 17z"/></svg></button>
+        <span id="info" class="cor"></span>
+        <label class="vol"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 7h4l5-4v14l-5-4H2z"/><path d="M13.5 6.5a5 5 0 0 1 0 7M15.8 4a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="vol" type="range" min="0" max="100" data-l="Volumen" aria-label="Volumen" ></label>
+        <button class="pill" id="solo-comp" data-a="comp" data-t="Ampliar">Ampliar</button>
+      </div>
+    </div>
+    <span class="vent" id="vent2"><button class="pill" data-a="mini" data-l="Minimizar" aria-label="Minimizar" title="Minimizar"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 9h8"/></svg></button><button class="pill" data-a="cerrar" data-l="Cerrar" aria-label="Cerrar" title="Cerrar"><svg width="10" height="10" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></span>
+    <div class="glass" id="eq" role="group" data-l="Ecualizador" aria-label="Ecualizador"><div class="cab"><h2 data-t="Ecualizador">Ecualizador</h2><span id="ajustes" style="display:flex;gap:7px"></span></div><div id="bandas"></div></div>
+  </section>
+  <main>
+    <section class="shell" id="bib" data-l="Biblioteca" aria-label="Biblioteca">
+      <div class="cab2"><h2 id="sec">Álbumes</h2><span id="extra" style="display:flex;gap:7px"></span><input id="q" type="search"  data-l="Buscar canción, álbum o artista" aria-label="Buscar canción, álbum o artista"></div>
+      <div class="glass panel"><div class="sc" id="cont"></div></div>
+      <footer><button class="lk cor" id="carpeta" data-a="carpetas"></button><span id="pie"></span></footer>
+    </section>
+    <section class="shell" id="col" data-l="Canciones en cola" aria-label="Canciones en cola">
+      <div class="cab2"><h2 data-t="En cola">En cola</h2><button class="pill ch" id="azar" data-a="azar" data-t="Aleatorio">Aleatorio</button><button class="pill ch" id="repetir" data-a="repetir" data-t="Repetir">Repetir</button></div>
+      <div class="glass panel"><div class="sc" id="cola"></div></div>
+      <footer><span id="colatxt"></span></footer>
+    </section>
+  </main>
+</div>
+<div id="menu" role="menu" hidden></div>
+<dialog id="dlg"></dialog>
+<div id="aviso" role="status" hidden></div>
+<script src="idioma.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

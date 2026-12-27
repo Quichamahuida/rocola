@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Rocola
+GenericName=Music Player
+GenericName[es]=Reproductor de música
+Comment=Play your own music with a floating, classic jukebox look
+Comment[es]=Escucha tu propia música en un reproductor flotante de estilo clásico
+Exec=rocola
+Icon=io.github.quichamahuida.Rocola
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;player;audio;flac;mp3;música;reproductor;
+StartupNotify=true
+StartupWMClass=io.github.quichamahuida.Rocola
